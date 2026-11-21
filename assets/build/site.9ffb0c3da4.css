@@ -586,8 +586,8 @@ section[id], article[id], h2[id], h3[id], [id="mes"], [id="quote"] { scroll-marg
 @media (max-width: 760px) { .sub--mega3 { max-height: 70vh; overflow-y: auto; } .has-sub .sub-toggle[aria-expanded="true"] + .sub--mega3 { display: block; } .sub--mega3 .sub__col > ul { max-height: none; overflow: visible; } }
 
 /* v8: E2(3) Zalo line inside CTA bands */
-.cta__zalo { margin-top: var(--space-3, 12px); font-size: .95rem; }
-.cta__zalo a { color: inherit; font-weight: 700; text-decoration: underline; }
+.cta__note { margin-top: var(--space-3, 12px); font-size: .95rem; }
+.cta__note a { color: inherit; font-weight: 700; text-decoration: underline; }
 
 /* v8: D3 — location facts strip in the About hero */
 .hero__facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 var(--space-3, 12px); }
