@@ -611,3 +611,8 @@ section[id], article[id], h2[id], h3[id], [id="mes"], [id="quote"] { scroll-marg
 .cs-card__more { margin-top: auto; font-weight: 700; color: var(--navy-800); text-decoration: none; }
 .cs-card__more:hover { color: var(--hears-red); }
 @media (max-width: 700px) { .cs-grid { grid-template-columns: 1fr; } }
+
+/* v9.7: Sketch 1 + Sketch 2 pair at the top of Hydrostatic technology pages — both fully visible in one glance, never cropped */
+.fig-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.fig-pair .fig { margin: 0; }
+@media (max-width: 700px) { .fig-pair { gap: 10px; } .fig-pair figcaption { font-size: .8rem; } }
