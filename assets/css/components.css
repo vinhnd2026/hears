@@ -408,3 +408,19 @@ section[id], article[id], h2[id], h3[id], [id="mes"], [id="quote"] { scroll-marg
 
 /* v8: D4 — red diagonal stripe decorations removed (heroes read cleaner without them) */
 .theme-hears.hero--dark::before, .theme-hears.hero--dark::after { content: none; }
+
+/* v9.6: case-study cards mirroring the Emery Winslow case-studies grid (VI page) */
+.cs-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
+.cs-card { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line); }
+.cs-card__media { display: block; aspect-ratio: 16 / 9; overflow: hidden; }
+.cs-card__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cs-card__media--tile { display: flex; align-items: center; justify-content: center; background: var(--grey-50); color: var(--navy-800); }
+.cs-card__media--tile svg { width: 72px; height: 72px; }
+.cs-card__body { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); flex: 1; }
+.cs-card__title { margin: 0; font-size: 1.3rem; line-height: 1.3; }
+.cs-card__title a { color: var(--navy-800); text-decoration: none; }
+.cs-card__title a:hover { color: var(--hears-red); }
+.cs-card__rule { height: 2px; background: var(--hears-red); }
+.cs-card__more { margin-top: auto; font-weight: 700; color: var(--navy-800); text-decoration: none; }
+.cs-card__more:hover { color: var(--hears-red); }
+@media (max-width: 700px) { .cs-grid { grid-template-columns: 1fr; } }
