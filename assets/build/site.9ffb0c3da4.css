@@ -250,6 +250,8 @@ a.hero__mosaic-item:focus-visible { outline: 3px solid var(--white); outline-off
 .hero--photo .hero__shade { position: absolute; inset: 0; z-index: 1; background: var(--navy-800); opacity: .8; }
 .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; padding: 0; margin: var(--space-4) 0 0; }
 .chips li { border: 1px solid var(--navy-200); color: var(--white); border-radius: var(--radius); padding: 6px 12px; font-size: .875rem; }
+.chips--badges li { color: var(--color-text); background: var(--hears-red-50); border-color: var(--hears-red-300); display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.chips--badges li .icon { width: 18px; height: 18px; color: var(--hears-red); }
 
 /* ---------- Rule, eyebrow, lead, breadcrumbs ---------- */
 .rule { position: relative; width: 96px; height: 1px; background: var(--navy-800); margin: var(--space-3) 0 var(--space-5); }
