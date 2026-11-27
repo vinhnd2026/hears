@@ -11,6 +11,11 @@
   var input = form.querySelector('.site-search__input');
   var resultsBox = form.querySelector('.site-search__results');
   var indexUrl = form.getAttribute('data-index');
+  // Site root, relative to this page (e.g. '' on the home page,
+  // '../../../' on a deep page). Index URLs are site-root-relative, so
+  // result links work both at hears.vn/ and under vinhhsk.io.vn/hears/.
+  var siteBase = indexUrl.replace(/assets\/search-index\.json$/, '');
+  function pageHref(p) { return siteBase + (p.url || ''); }
   var lang = (form.getAttribute('data-lang') || document.documentElement.lang || 'en').toLowerCase();
   var pageLang = lang.indexOf('zh') === 0 ? 'zh-CN' : lang.slice(0, 2);
   var isSearchPage = document.body.classList.contains('search-page');
@@ -98,7 +103,7 @@
       html = '<li class="site-search__empty">' + escapeHtml(ui.noResults) + '</li>';
     } else {
       shown.forEach(function (p) {
-        html += '<li class="site-search__result"><a href="' + escapeHtml(p.url) + '">' +
+        html += '<li class="site-search__result"><a href="' + escapeHtml(pageHref(p)) + '">' +
           '<span class="site-search__title">' + highlight(p.title, query) + '</span>' +
           (p.description ? '<span class="site-search__snippet">' + highlight(p.description.slice(0, 140), query) + '</span>' : '') +
           '<span class="site-search__lang">' + escapeHtml(langLabel(p.lang)) + '</span></a></li>';
@@ -163,9 +168,9 @@
       if (countEl) countEl.textContent = ordered.length ? (ordered.length + ' ' + ui.resultsFor + ' “' + q + '”') : ui.noResults;
       var html = '';
       ordered.slice(0, 50).forEach(function (p) {
-        html += '<li class="search-page__result"><h2><a href="' + escapeHtml(p.url) + '">' + highlight(p.title, q) + '</a></h2>' +
+        html += '<li class="search-page__result"><h2><a href="' + escapeHtml(pageHref(p)) + '">' + highlight(p.title, q) + '</a></h2>' +
           (p.description ? '<p>' + highlight(p.description.slice(0, 220), q) + '</p>' : '') +
-          '<p class="search-page__url">' + escapeHtml(p.url) + ' · ' + escapeHtml(langLabel(p.lang)) + '</p></li>';
+          '<p class="search-page__url">' + escapeHtml('/' + p.url) + ' · ' + escapeHtml(langLabel(p.lang)) + '</p></li>';
       });
       pageList.innerHTML = html;
     });
